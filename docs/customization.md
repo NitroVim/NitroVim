@@ -70,7 +70,7 @@ Icons and behavior for the completion menu are in `lua/nitro/core/cmp.lua`. You 
 NitroVim uses Mason for easy management.
 1.  **Install**: Use `:Mason` to install new servers.
 2.  **Enable**: Add the server name to the `vim.lsp.enable({...})` list in `lua/nitro/lsp/lsp.lua`.
-3.  **Formatting**: Auto-formatting on save is enabled by default in `lsp.lua`.
+3.  **Formatting**: Manual formatting is available with `<leader>f` (`vim.lsp.buf.format`).
 
 ## 7. Snippets & Templates
 NitroVim uses `Luasnip`. You can find the main snippet logic in `lua/nitro/snippets/snippets.lua`. Custom snippets can be added to the `lua/nitro/snippets/custom/` directory.
