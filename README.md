@@ -1,6 +1,3 @@
-> [!WARNING]
-> For the smoothest experience, we recommend **Neovim 0.11.6**. NitroVim is currently being optimized for **future Neovim versions**.
-
 ![Banner](https://github.com/user-attachments/assets/ac4a7952-4876-423f-a9bc-119891b62b42)
 
 <h3 align="center">A modern, blazing-fast Neovim distribution designed for an exceptional development experience.</h3>
@@ -66,7 +63,8 @@ With NitroVim, you get a **ready-to-use, blazing-fast Neovim setup** without spe
 - **Lazy Loading** - Fast startup times
 - **Git Integration** - Built-in source control
 - **Plugin System** - Extensible architecture
-- **Transparent UI** — Adjustable window and panel opacity for seamless desktop blending
+- **Transparent UI** - Adjustable window and panel opacity for seamless desktop blending
+
 ## ⌨ Keybindings
 
 ### General
@@ -92,14 +90,14 @@ With NitroVim, you get a **ready-to-use, blazing-fast Neovim setup** without spe
 
 ### Navigation
 
-| Key       | Action          |
-| --------- | --------------- |
-| `<C-h>`   | Window left     |
-| `<C-j>`   | Window down     |
-| `<C-k>`   | Window up       |
-| `<C-l>`   | Window right    |
+| Key           | Action          |
+| ------------- | --------------- |
+| `<C-h>`       | Window left     |
+| `<C-j>`       | Window down     |
+| `<C-k>`       | Window up       |
+| `<C-l>`       | Window right    |
 | `<leader>l`   | Next buffer     |
-| `<leader>k` | Previous buffer |
+| `<leader>k`   | Previous buffer |
 
 ### Code
 
@@ -140,11 +138,17 @@ Detailed documentation can be found in the [docs](./docs) directory:
 
 ### Prerequisites
 
-- [Neovim](https://github.com/neovim/neovim/blob/master/INSTALL.md) >= 0.8.0
+- [Neovim](https://github.com/neovim/neovim/blob/master/INSTALL.md) >= 0.12.0
 - [Git](https://git-scm.com/downloads)
-- [Node.js](https://nodejs.org/en/download) >= 14 (for LSP)
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (live grep)
+- [fd](https://github.com/sharkdp/fd) (file finding)
+- [Node.js](https://nodejs.org/en/download) >= 18 with npm (for LSP servers)
+- A C compiler and [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) (for Treesitter parsers)
+- `curl`, `unzip`, and `tar` (for plugin and tool installation)
 - [A Nerd Font](https://www.nerdfonts.com/font-downloads)
-- [Lazygit](https://github.com/jesseduffield/lazygit) (for git integration)
+- [Lazygit](https://github.com/jesseduffield/lazygit) (optional, for git integration)
+
+Formatting is **manual**: press `<leader>f` to format the current buffer with LSP. NitroVim does not format on save or when leaving insert mode.
 
 #### Installing Lazygit
 
@@ -251,14 +255,18 @@ For detailed instructions on personalizing NitroVim, see the [Customization Guid
 
 ### Adding Plugins
 
-Edit `lua/nitro/plugins/plugins.lua`:
+Plugins are split by category under `lua/nitro/plugins/` (for example `ui/`, `editor/`, `lsp/`, `languages/`), with one plugin per file. Add a new file to the matching folder:
 
 ```lua
-require("lazy").setup({
-  -- Add your plugins here
-  { "author/plugin-name" },
-})
+-- lua/nitro/plugins/editor/which-key.lua
+return {
+  "folke/which-key.nvim",
+  event = "VeryLazy",
+  opts = {},
+}
 ```
+
+New files are auto-imported by `lua/nitro/plugins/init.lua`.
 
 ### Changing Settings
 
@@ -330,6 +338,6 @@ vim.keymap.set('mode', 'key', 'action')
 
 ## Performance
 
-- Startup Time: ~50ms
+- Startup Time: ~60ms (tested with Neovim 0.12.6 and 0.13.0)
 - Memory Usage: ~100MB
 - Lazy-loaded plugins: 80%
