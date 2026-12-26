@@ -1,6 +1,3 @@
-vim.opt.termguicolors = true
-vim.opt.showtabline = 2
-
 require("bufferline").setup({
   options = {
     mode = "buffers",
