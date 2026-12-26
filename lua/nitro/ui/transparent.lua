@@ -113,20 +113,24 @@ vim.api.nvim_create_autocmd("CmdlineLeave", {
   end,
 })
 
-vim.api.nvim_create_autocmd("VimEnter", {
+local state = load_state()
+if state == nil then
+  state = false
+end
+
+vim.g.transparent_enabled = state
+pcall(require("transparent.cache").write)
+
+if state then
+  transparent.clear()
+end
+
+vim.api.nvim_create_autocmd("User", {
+  pattern = "VeryLazy",
+  once = true,
   callback = function()
-    vim.defer_fn(function()
-      local state = load_state()
-
-      if state == nil then
-        state = false
-      end
-
-      if state then
-        pcall(vim.cmd, "TransparentEnable")
-      else
-        pcall(vim.cmd, "TransparentDisable")
-      end
-    end, 150)
+    if vim.g.transparent_enabled then
+      transparent.clear()
+    end
   end,
 })
