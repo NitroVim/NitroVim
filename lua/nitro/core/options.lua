@@ -12,6 +12,9 @@ vim.o.autoread = true
 vim.opt.cursorline = true
 vim.opt.wrap = false
 
+vim.opt.showtabline = 2
+vim.opt.laststatus = 3
+
 -- Search
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
@@ -28,7 +31,7 @@ vim.opt.fileencoding = "utf-8"
 vim.opt.hidden = true
 vim.opt.confirm = true
 
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
   command = "checktime",
 })
 
