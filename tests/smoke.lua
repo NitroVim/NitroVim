@@ -63,7 +63,10 @@ local function check_plugin_specs()
   local expected = {}
   for _, file in ipairs(spec_files) do
     local chunk, load_err = loadfile(file)
-    assert_true(chunk ~= nil, ("failed to load spec file %s: %s"):format(file, load_err))
+    if not chunk then
+      fail(("failed to load spec file %s: %s"):format(file, load_err))
+      return
+    end
 
     local ok, spec = pcall(chunk)
     assert_true(ok, ("failed to execute spec file %s: %s"):format(file, spec))
