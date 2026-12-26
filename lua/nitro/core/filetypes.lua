@@ -3,5 +3,6 @@ vim.filetype.add({
     razor = "html",
     xaml = "xml",
     axaml = "xml",
+    mdx = "mdx",
   },
 })
