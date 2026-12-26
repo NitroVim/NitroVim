@@ -1,3 +1,4 @@
+require("nitro.core.diagnostics")
 require("nitro.lsp.mason")
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -37,11 +38,4 @@ vim.lsp.enable({
   "csharp_ls",
   "rust_analyzer",
   "clangd",
-})
-
-vim.api.nvim_create_autocmd("BufWritePre", {
-  pattern = "*",
-  callback = function()
-    vim.lsp.buf.format({ async = false })
-  end,
 })
