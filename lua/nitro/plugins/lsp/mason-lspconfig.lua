@@ -1,4 +1,4 @@
 return {
-  "mason-org/mason-lspconfig.nvim",
-  lazy = true,
+	"mason-org/mason-lspconfig.nvim",
+	lazy = true,
 }

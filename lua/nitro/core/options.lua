@@ -32,15 +32,15 @@ vim.opt.hidden = true
 vim.opt.confirm = true
 
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
-  command = "checktime",
+	command = "checktime",
 })
 
 vim.api.nvim_create_autocmd("FileChangedShell", {
-  callback = function()
-    if vim.fn.filereadable(vim.fn.expand("%")) == 0 then
-      vim.schedule(function()
-        vim.cmd("bdelete")
-      end)
-    end
-  end,
+	callback = function()
+		if vim.fn.filereadable(vim.fn.expand("%")) == 0 then
+			vim.schedule(function()
+				vim.cmd("bdelete")
+			end)
+		end
+	end,
 })

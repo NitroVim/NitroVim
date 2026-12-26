@@ -13,10 +13,10 @@ collectgarbage("collect")
 local start = uv.hrtime()
 
 for _ = 10, iterations do
-  vim.cmd("normal! G")
-  vim.cmd("normal! gg")
-  vim.cmd("normal! 20j")
-  vim.cmd("normal! 20k")
+	vim.cmd("normal! G")
+	vim.cmd("normal! gg")
+	vim.cmd("normal! 20j")
+	vim.cmd("normal! 20k")
 end
 
 vim.cmd("redraw!")

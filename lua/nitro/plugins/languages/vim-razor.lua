@@ -1,4 +1,4 @@
 return {
-  "jlcrochet/vim-razor",
-  ft = { "razor", "cshtml" },
+	"jlcrochet/vim-razor",
+	ft = { "razor", "cshtml" },
 }

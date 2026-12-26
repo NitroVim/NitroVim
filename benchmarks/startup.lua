@@ -3,19 +3,19 @@ local iterations = 10
 local times = {}
 
 for i = 1, iterations do
-  local start = uv.hrtime()
+	local start = uv.hrtime()
 
-  require("nitro.core.options")
+	require("nitro.core.options")
 
-  local elapsed = (uv.hrtime() - start) / 1e6
-  times[#times + 1] = elapsed
+	local elapsed = (uv.hrtime() - start) / 1e6
+	times[#times + 1] = elapsed
 end
 
 table.sort(times)
 
 local total = 0
 for _, time in ipairs(times) do
-  total = total + time
+	total = total + time
 end
 
 print(string.format("Iterations: %d", iterations))
