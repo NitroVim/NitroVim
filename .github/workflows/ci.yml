@@ -18,51 +18,75 @@ jobs:
     name: Smoke (Neovim ${{ matrix.neovim }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     strategy:
       fail-fast: false
       matrix:
         neovim:
           - v0.12.6
           - v0.13.0
-    env:
-      XDG_CONFIG_HOME: ${{ runner.temp }}/xdg/config
-      XDG_DATA_HOME: ${{ runner.temp }}/xdg/data
-      XDG_STATE_HOME: ${{ runner.temp }}/xdg/state
-      XDG_CACHE_HOME: ${{ runner.temp }}/xdg/cache
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Configure XDG directories
+        shell: bash
+        run: |
+          echo "XDG_CONFIG_HOME=$RUNNER_TEMP/xdg/config" >> "$GITHUB_ENV"
+          echo "XDG_DATA_HOME=$RUNNER_TEMP/xdg/data" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$RUNNER_TEMP/xdg/state" >> "$GITHUB_ENV"
+          echo "XDG_CACHE_HOME=$RUNNER_TEMP/xdg/cache" >> "$GITHUB_ENV"
+
+          mkdir -p \
+            "$RUNNER_TEMP/xdg/config" \
+            "$RUNNER_TEMP/xdg/data" \
+            "$RUNNER_TEMP/xdg/state" \
+            "$RUNNER_TEMP/xdg/cache"
+
       - name: Install Neovim ${{ matrix.neovim }}
         env:
           NVIM_VERSION: ${{ matrix.neovim }}
+        shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/nvim"
+
           archive="$RUNNER_TEMP/nvim-linux-x86_64.tar.gz"
+
           curl --fail --location --retry 3 \
             "https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/nvim-linux-x86_64.tar.gz" \
             --output "$archive"
-          tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP/nvim" --strip-components=1
+
+          tar --extract --gzip \
+            --file "$archive" \
+            --directory "$RUNNER_TEMP/nvim" \
+            --strip-components=1
+
           echo "$RUNNER_TEMP/nvim/bin" >> "$GITHUB_PATH"
 
       - name: Check Neovim version
         run: nvim --version | head -n 3
 
       - name: Link NitroVim configuration
+        shell: bash
         run: |
-          mkdir -p "$XDG_CONFIG_HOME"
           ln -sfn "$GITHUB_WORKSPACE" "$XDG_CONFIG_HOME/nvim"
 
       - name: Install plugins
         run: nvim --headless "+Lazy! install" +qa
 
       - name: Headless startup
+        shell: bash
         run: |
-          nvim --headless --startuptime "$RUNNER_TEMP/startup.log" +qa
+          nvim --headless \
+            --startuptime "$RUNNER_TEMP/startup.log" \
+            +qa
+
           grep -q "NVIM STARTED" "$RUNNER_TEMP/startup.log"
           tail -n 5 "$RUNNER_TEMP/startup.log"
 
       - name: Validate Lua test syntax
+        shell: bash
         run: |
           nvim --headless -u NONE \
             -c 'lua local chunk, err = loadfile("tests/smoke.lua"); if not chunk then io.stderr:write(err .. "\n"); vim.cmd("cquit 1") end' \
@@ -76,6 +100,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     continue-on-error: true
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
