@@ -2,6 +2,18 @@
 
 NitroVim is powered by a robust set of plugins managed by `lazy.nvim`.
 
+## Plugin Layout
+
+Plugin specifications are split by category under `lua/nitro/plugins/`, with **one plugin per file**. `lua/nitro/plugins/init.lua` bootstraps lazy.nvim and imports every category:
+
+- `ui/` — bufferline, lualine, dashboard, nvim-tree, transparent, noice, notify
+- `themes/` — colorschemes
+- `editor/` — telescope, toggleterm, gitsigns, autosave, and editing utilities
+- `lsp/` — lspconfig, Mason, Lspsaga, and diagnostics
+- `completion/`, `dap/`, `snippets/`, `treesitter/`, `languages/`, `dependencies/`
+
+Add a new plugin by creating a file in the matching folder and returning a lazy.nvim spec. Remove a plugin by deleting its file and updating `lazy-lock.json` when appropriate.
+
 ## Core Infrastructure
 
 - **[lazy.nvim](https://github.com/folke/lazy.nvim)**: Lightning-fast plugin manager.
