@@ -7,7 +7,7 @@ require('lualine').setup {
     disabled_filetypes = { statusline = {}, winbar = {} },
     always_divide_middle = true,
     globalstatus = true,
-    refresh = { statusline = 1000, tabline = 100, winbar = 100 },
+    refresh = { statusline = 60000, tabline = 100, winbar = 100 },
   },
   sections = {
     lualine_a = {
