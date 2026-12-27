@@ -35,7 +35,6 @@ vim.lsp.enable({
 	"emmet_language_server",
 	"jsonls",
 	"pyright",
-	"csharp_ls",
 	"rust_analyzer",
 	"clangd",
 })
