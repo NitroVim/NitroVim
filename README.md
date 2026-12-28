@@ -65,7 +65,7 @@ With NitroVim, you get a **ready-to-use, blazing-fast Neovim setup** without spe
 - **Plugin System** - Extensible architecture
 - **Transparent UI** - Adjustable window and panel opacity for seamless desktop blending
 
-## ⌨ Keybindings
+## Keybindings
 
 ### General
 
