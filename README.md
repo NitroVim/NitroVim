@@ -204,16 +204,30 @@ winget install Neovim.Neovim
 choco install neovim
 ```
 
-#### Clone NitroVim
+#### Install NitroVim
+
+Back up any existing Neovim configuration first; this command extracts into `$env:LOCALAPPDATA\nvim`.
 
 ```powershell
-git clone https://github.com/NitroVim/NitroVim "$env:LOCALAPPDATA\nvim"
+curl.exe -fsSL https://github.com/NitroVim/NitroVim/archive/refs/heads/main.zip -o "$env:TEMP\NitroVim.zip"
+New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\nvim" | Out-Null
+tar.exe -xf "$env:TEMP\NitroVim.zip" -C "$env:LOCALAPPDATA\nvim" --strip-components=1
 ```
 
 ### Linux/macOS
 
 ```bash
-git clone https://github.com/NitroVim/NitroVim ~/.config/nvim
+curl -fsSL https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.sh | bash
+```
+
+This downloads the latest NitroVim archive, checks core dependencies and Neovim 0.12+, and installs into `~/.config/nvim`. It stops if that directory already exists rather than overwriting your configuration.
+
+To inspect the script before running it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.sh -o install.sh
+less install.sh
+bash install.sh
 ```
 
 ## Plugins
