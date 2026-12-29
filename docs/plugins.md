@@ -8,7 +8,7 @@ Plugin specifications are split by category under `lua/nitro/plugins/`, with **o
 
 - `ui/` — bufferline, lualine, dashboard, nvim-tree, transparent, noice, notify
 - `themes/` — colorschemes
-- `editor/` — telescope, toggleterm, gitsigns, autosave, and editing utilities
+- `editor/` — telescope, toggleterm, gitsigns, and editing utilities
 - `lsp/` — lspconfig, Mason, Lspsaga, and diagnostics
 - `completion/`, `dap/`, `snippets/`, `treesitter/`, `languages/`, `dependencies/`
 
@@ -32,7 +32,6 @@ Add a new plugin by creating a file in the matching folder and returning a lazy.
 
 - **[telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)**: Highly extendable fuzzy finder over lists.
 - **[toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim)**: Multiple terminals, floating terminals, and more.
-- **[auto-save.nvim](https://github.com/pocco81/auto-save.nvim)**: Automatically save your changes.
 - **[gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)**: Super fast git decorations.
 - **[trouble.nvim](https://github.com/folke/trouble.nvim)**: A pretty diagnostics, references, telescope results, quickfix and location list.
 
