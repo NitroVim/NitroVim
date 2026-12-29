@@ -24,4 +24,10 @@ The tests validate:
 - `.lua`, `.md`, and `.mdx` files open with the expected filetype and plugin setup.
 - Neovim 0.12+ is enforced.
 
-The workflow runs against Neovim `v0.12.6` and `v0.13.0`. It also includes a non-blocking StyLua formatting check.
+The workflow runs against Neovim `v0.12.6` and `v0.13.0`. It also enforces Lua formatting with StyLua.
+
+Check formatting locally with:
+
+```bash
+stylua --check .
+```

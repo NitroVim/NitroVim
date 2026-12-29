@@ -13,6 +13,7 @@ NitroVim is designed for performance, aesthetics, and productivity. It comes wit
 - [Plugins](plugins.md): Overview of the core plugins and their roles.
 - [Features](features.md): In-depth look at advanced features like AI, DAP, and UI components.
 - [Customization](customization.md): Guide on how to customize and extend NitroVim.
+- [QA Checklist](qa-checklist.md): Manual end-to-end validation checklist for releases.
 
 ## Quick Start
 

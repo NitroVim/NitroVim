@@ -99,7 +99,6 @@ jobs:
     name: Lua formatting
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    continue-on-error: true
 
     steps:
       - name: Checkout
@@ -109,5 +108,5 @@ jobs:
         uses: JohnnyMorganz/stylua-action@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          version: latest
-          args: --check lua tests
+          version: 2.7.0
+          args: --check .
