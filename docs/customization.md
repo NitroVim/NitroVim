@@ -62,10 +62,10 @@ map("n", "<leader>w", ":w<CR>", { desc = "Save File" })
 
 Plugins are grouped by category under `lua/nitro/plugins/`:
 
-- `ui/` — bufferline, lualine, dashboard, nvim-tree, transparent, noice, notify
+- `ui/` — bufferline, lualine, dropbar, dashboard, nvim-tree, transparent, noice, notify
 - `themes/` — colorschemes
 - `editor/` — telescope, toggleterm, gitsigns, etc.
-- `lsp/` — lspconfig, mason, lspsaga, diagnostics, etc.
+- `lsp/` — lspconfig, mason, diagnostics, etc.
 - `completion/`, `dap/`, `snippets/`, `treesitter/`, `languages/`, `dependencies/`
 
 Each plugin lives in its own file. Add a new file to the appropriate folder and return a lazy.nvim spec:
@@ -114,15 +114,15 @@ Plugins are loaded by `lua/nitro/plugins/init.lua` using lazy.nvim imports. Each
 
 | Directory | Contents |
 | --- | --- |
-| `ui/` | bufferline, lualine, dashboard, nvim-tree, transparent, noice, notify |
+| `ui/` | bufferline, cliptree, dropbar, lualine, dashboard, nvim-tree, transparent, noice, notify |
 | `themes/` | onedark, tokyonight, catppuccin, gruvbox, dracula, nord, everforest, monokai, rose-pine |
 | `editor/` | telescope, toggleterm, gitsigns, colorizer, todo-comments, autopairs, surround, ts-autotag, trouble, project, auto-session, text-case |
-| `lsp/` | nvim-lspconfig, mason, mason-lspconfig, schemastore, lspsaga, tiny-inline-diagnostic, lspkind |
+| `lsp/` | nvim-lspconfig, mason, mason-lspconfig, tiny-inline-diagnostic |
 | `completion/` | nvim-cmp and its sources |
 | `dap/` | nvim-dap, nvim-dap-ui, nvim-nio |
 | `snippets/` | LuaSnip, friendly-snippets, vim-vsnip |
 | `treesitter/` | nvim-treesitter |
-| `languages/` | easy-dotnet, rust-tools, vim-razor, render-markdown, mdx |
+| `languages/` | easy-dotnet, mdx, render-markdown, vim-razor |
 | `dependencies/` | plenary, web-devicons, nui, snacks |
 
 To add a plugin, create a new `.lua` file in the appropriate directory and return a lazy.nvim spec. To remove a plugin, delete its file and remove its entry from `lazy-lock.json` if it is no longer needed.

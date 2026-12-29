@@ -62,12 +62,12 @@ This document provides a **complete and comprehensive** list of all keybindings 
 
 | Key | Description |
 | --- | --- |
-| `K` | Hover Documentation / Lspsaga hover |
-| `F` | Code Action (Lspsaga) |
-| `gd` | Go to Definition / Peek Definition |
-| `gr` | Show References / Finder |
+| `K` | Hover Documentation |
+| `F` | Code Action |
+| `gd` | Go to Definition |
+| `gr` | Show References |
 | `gi` | Go to Implementation |
-| `<leader>ca`| Code Action (Lspsaga) |
+| `<leader>ca`| Code Action |
 | `<leader>rn`| Rename Symbol |
 | `[d` | Previous Diagnostic |
 | `]d` | Next Diagnostic |

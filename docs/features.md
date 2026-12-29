@@ -17,6 +17,7 @@ Using `nvim-dap` and `nvim-dap-ui`.
 ## Dynamic UI
 
 - **Transparent Mode**: Enabled via `transparent.nvim` for consistent aesthetics.
+- **Dropbar Winbar**: IDE-style breadcrumb winbar with LSP/Treesitter context and dropdown navigation.
 - **Smear Cursor**: Fluid cursor animations for better focus.
 - **Mini Indent**: Clean and subtle indentation markers.
 
@@ -31,5 +32,5 @@ Using `nvim-dap` and `nvim-dap-ui`.
 
 ## Diagnostics
 
-- **Lspsaga**: Enhanced LSP UI for code actions, hover, and definition peeking.
+- **Native LSP UI**: Hover, definitions, references, code actions, and rename via Neovim's built-in LSP client.
 - **Tiny Inline Diagnostic**: Elegant and non-intrusive inline diagnostic messages.

@@ -6,10 +6,10 @@ NitroVim is powered by a robust set of plugins managed by `lazy.nvim`.
 
 Plugin specifications are split by category under `lua/nitro/plugins/`, with **one plugin per file**. `lua/nitro/plugins/init.lua` bootstraps lazy.nvim and imports every category:
 
-- `ui/` — bufferline, lualine, dashboard, nvim-tree, transparent, noice, notify
+- `ui/` — bufferline, lualine, dropbar, dashboard, nvim-tree, transparent, noice, notify
 - `themes/` — colorschemes
 - `editor/` — telescope, toggleterm, gitsigns, and editing utilities
-- `lsp/` — lspconfig, Mason, Lspsaga, and diagnostics
+- `lsp/` — lspconfig, Mason, and diagnostics
 - `completion/`, `dap/`, `snippets/`, `treesitter/`, `languages/`, `dependencies/`
 
 Add a new plugin by creating a file in the matching folder and returning a lazy.nvim spec. Remove a plugin by deleting its file and updating `lazy-lock.json` when appropriate.
@@ -25,6 +25,7 @@ Add a new plugin by creating a file in the matching folder and returning a lazy.
 - **[nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua)**: A file explorer tree for neovim.
 - **[bufferline.nvim](https://github.com/akinsho/bufferline.nvim)**: A snappy bufferline.
 - **[lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)**: A blazing fast and easy to configure Neovim statusline.
+- **[dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim)**: IDE-style breadcrumb winbar with dropdown navigation.
 - **[dashboard-nvim](https://github.com/nvimdev/dashboard-nvim)**: A fancy start screen.
 - **[noice.nvim](https://github.com/folke/noice.nvim)**: Highly experimental UI for messages, cmdline and the popupmenu.
 
