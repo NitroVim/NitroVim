@@ -64,7 +64,7 @@ Plugins are grouped by category under `lua/nitro/plugins/`:
 
 - `ui/` — bufferline, lualine, dashboard, nvim-tree, transparent, noice, notify
 - `themes/` — colorschemes
-- `editor/` — telescope, toggleterm, gitsigns, autosave, etc.
+- `editor/` — telescope, toggleterm, gitsigns, etc.
 - `lsp/` — lspconfig, mason, lspsaga, diagnostics, etc.
 - `completion/`, `dap/`, `snippets/`, `treesitter/`, `languages/`, `dependencies/`
 
@@ -97,9 +97,14 @@ NitroVim uses Mason for easy management.
 
 NitroVim uses `Luasnip`. You can find the main snippet logic in `lua/nitro/snippets/snippets.lua`. Custom snippets can be added to the `lua/nitro/snippets/custom/` directory.
 
-## 8. Auto-Save Features
+## 8. Auto-Save
 
-Adjust thresholds, messages, and debounce delays in `lua/nitro/plugins/editor/auto-save.lua`.
+Auto-save is implemented in `lua/nitro/core/autosave.lua` and loaded from `init.lua`.
+
+- Saves modified normal buffers 500 ms after `InsertLeave`, `TextChanged`, or `FocusLost`.
+- Successful saves are silent; write failures show a warning.
+- Skips unnamed buffers, non-file buffers, unmodifiable/read-only buffers, and buffers without a filetype.
+- To change the debounce delay, adjust `timer:start(500, ...)` in `lua/nitro/core/autosave.lua`.
 
 > Auto-saving is separate from formatting: saving a buffer never triggers `<leader>f`.
 
@@ -111,7 +116,7 @@ Plugins are loaded by `lua/nitro/plugins/init.lua` using lazy.nvim imports. Each
 | --- | --- |
 | `ui/` | bufferline, lualine, dashboard, nvim-tree, transparent, noice, notify |
 | `themes/` | onedark, tokyonight, catppuccin, gruvbox, dracula, nord, everforest, monokai, rose-pine |
-| `editor/` | telescope, toggleterm, gitsigns, colorizer, autosave, todo-comments, autopairs, surround, ts-autotag, trouble, project, auto-session, text-case |
+| `editor/` | telescope, toggleterm, gitsigns, colorizer, todo-comments, autopairs, surround, ts-autotag, trouble, project, auto-session, text-case |
 | `lsp/` | nvim-lspconfig, mason, mason-lspconfig, schemastore, lspsaga, tiny-inline-diagnostic, lspkind |
 | `completion/` | nvim-cmp and its sources |
 | `dap/` | nvim-dap, nvim-dap-ui, nvim-nio |
