@@ -43,13 +43,6 @@ This document provides a **complete and comprehensive** list of all keybindings 
 | `<leader>lg` | Toggle LazyGit (floating) |
 | `<C-\>` | Toggle floating terminal |
 
-## AI / Copilot
-
-| Key | Description |
-| --- | --- |
-| `<leader>ai` | Toggle AI Panel (Copilot Chat) |
-| `<leader>ap` | Ask AI Prompt (interactive input) |
-
 ## Snippets (Luasnip)
 
 | Key | Description |
@@ -87,7 +80,6 @@ This document provides a **complete and comprehensive** list of all keybindings 
 | `<leader>dn` | Step Over |
 | `<leader>di` | Step Into |
 | `<leader>do` | Step Out |
-| `<leader>ds` | Select Configuration |
 | `<leader>dr` | Open REPL |
 | `<leader>du` | Toggle DAP UI |
 
@@ -106,7 +98,6 @@ This document provides a **complete and comprehensive** list of all keybindings 
 
 | Key | Description |
 | --- | --- |
-| `<leader>v` | Toggle Venn mode (ASCII diagrams) |
 | `ga.` | Open TextCase Telescope |
 | `]h` | Next Git Hunk |
 | `[h` | Previous Git Hunk |
