@@ -74,9 +74,9 @@ With NitroVim, you get a **ready-to-use, blazing-fast Neovim setup** without spe
 | `<Space>`    | Leader key           |
 | `<C-\>`      | Toggle terminal      |
 | `<leader>lg` | Open Lazygit         |
-| `<C-n>`      | Toggle file explorer |
-| `<C-p>`      | Find files           |
-| `<leader>ff` | Fuzzy finder         |
+| `<leader>e`  | Toggle file explorer |
+| `<leader>ff` | Find files           |
+| `<leader>fg` | Live grep            |
 
 ### LSP
 
@@ -90,14 +90,14 @@ With NitroVim, you get a **ready-to-use, blazing-fast Neovim setup** without spe
 
 ### Navigation
 
-| Key           | Action          |
-| ------------- | --------------- |
-| `<C-h>`       | Window left     |
-| `<C-j>`       | Window down     |
-| `<C-k>`       | Window up       |
-| `<C-l>`       | Window right    |
-| `<leader>l`   | Next buffer     |
-| `<leader>k`   | Previous buffer |
+| Key         | Action          |
+| ----------- | --------------- |
+| `<C-h>`     | Window left     |
+| `<C-j>`     | Window down     |
+| `<C-k>`     | Window up       |
+| `<C-l>`     | Window right    |
+| `<leader>k` | Next buffer     |
+| `<leader>j` | Previous buffer |
 
 ### Code
 
@@ -124,7 +124,7 @@ Detailed documentation can be found in the [docs](./docs) directory:
 - [Keymaps](./docs/keymaps.md) - Full list of shortcuts
 - [Commands](./docs/commands.md) - Custom user commands
 - [Plugins](./docs/plugins.md) - Plugin overview and configuration
-- [Features](./docs/features.md) - AI Chat, Debugging, and more
+- [Features](./docs/features.md) - UI, debugging, diagnostics, and more
 - [Customization](./docs/customization.md) - How to extend NitroVim
 
 ## Learning & Documentation
