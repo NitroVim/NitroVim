@@ -34,7 +34,5 @@ NitroVim relies on several powerful plugins that expose their own commands.
 | `:Mason` | Opens the Mason manager for LSP, DAP, and Linters. |
 | `:Telescope` | Entry point for various fuzzy finding operations. |
 | `:Trouble` | Toggles the diagnostics and quickfix lists. |
-| `:CopilotChat` | Opens the AI Chat interface. |
 | `:TSUpdate` | Updates Treesitter parsers. |
-| `:LspInfo` | Shows information about the current LSP clients. |
 | `:Gitsigns <cmd>` | Commands for git signs (blame, refresh, etc.). |
