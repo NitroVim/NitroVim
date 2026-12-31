@@ -273,8 +273,8 @@ function Install-NerdFont {
         if (Test-Path -LiteralPath $key) {
             $properties = Get-ItemProperty -LiteralPath $key
             foreach ($property in $properties.PSObject.Properties) {
-                if ($property.Name -match 'JetBrainsMono.*Nerd ?Font') {
-                    Write-Ok 'JetBrainsMono Nerd Font is already installed.'
+                if ($property.Name -match 'Nerd ?Font') {
+                    Write-Ok 'A Nerd Font is already installed.'
                     return
                 }
             }

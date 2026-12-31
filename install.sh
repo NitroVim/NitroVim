@@ -355,11 +355,39 @@ ensure_neovim() {
   fi
 }
 
+has_nerd_font() {
+  if command -v fc-list >/dev/null 2>&1; then
+    local families
+    families="$(fc-list : family 2>/dev/null || true)"
+    if grep -Eqi 'Nerd ?Font' <<< "$families"; then
+      return 0
+    fi
+  fi
+
+  local dir match
+  for dir in \
+    "${XDG_DATA_HOME:-$HOME/.local/share}/fonts" \
+    "$HOME/.fonts" \
+    "$HOME/Library/Fonts" \
+    "/Library/Fonts" \
+    "/usr/local/share/fonts" \
+    "/usr/share/fonts"; do
+    if [[ -d "$dir" ]]; then
+      match="$(find "$dir" -maxdepth 3 -type f \( -iname '*nerd*font*' -o -iname '*nerdfont*' \) -print -quit 2>/dev/null || true)"
+      if [[ -n "$match" ]]; then
+        return 0
+      fi
+    fi
+  done
+
+  return 1
+}
+
 install_nerd_font() {
   local font_name="JetBrainsMono Nerd Font"
 
-  if command -v fc-list >/dev/null 2>&1 && fc-list : family 2>/dev/null | grep -Eqi 'JetBrainsMono(NL)? Nerd Font'; then
-    success "$font_name is already installed."
+  if has_nerd_font; then
+    success "A Nerd Font is already installed."
     return 0
   fi
 
@@ -371,12 +399,6 @@ install_nerd_font() {
   fi
 
   local target="$font_dir/JetBrainsMonoNerdFont"
-  local existing
-  existing="$(find "$target" -maxdepth 1 -type f -iname '*.ttf' -print -quit 2>/dev/null || true)"
-  if [[ -n "$existing" ]]; then
-    success "$font_name is already installed."
-    return 0
-  fi
 
   local download_dir="$TMP_DIR/font"
   local url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
