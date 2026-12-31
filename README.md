@@ -138,6 +138,8 @@ Detailed documentation can be found in the [docs](./docs) directory:
 
 ### Prerequisites
 
+The installers below install missing dependencies automatically when possible. You can also install them manually:
+
 - [Neovim](https://github.com/neovim/neovim/blob/master/INSTALL.md) >= 0.12.0
 - [Git](https://git-scm.com/downloads)
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (live grep)
@@ -148,79 +150,15 @@ Detailed documentation can be found in the [docs](./docs) directory:
 - [A Nerd Font](https://www.nerdfonts.com/font-downloads)
 - [Lazygit](https://github.com/jesseduffield/lazygit) (optional, for git integration)
 
-Formatting is **manual**: press `<leader>f` to format the current buffer with LSP. NitroVim does not format on save or when leaving insert mode.
-
-#### Installing Lazygit
-
-**Windows (using winget)**:
-
-```powershell
-winget install jesseduffield.lazygit
-```
-
-**Windows (using Chocolatey)**:
-
-```powershell
-choco install lazygit
-```
-
-**Windows (using Scoop)**:
-
-```powershell
-scoop install lazygit
-```
-
-**macOS**:
-
-```bash
-brew install lazygit
-```
-
-**Linux (using snap)**:
-
-```bash
-snap install lazygit
-```
-
-**Linux (using pacman)**:
-
-```bash
-pacman -S lazygit
-```
-
-**Manual Installation**:
-Download the latest release from [Lazygit Releases](https://github.com/jesseduffield/lazygit/releases)
-
-### Windows (Powershell)
-
-#### Install Neovim
-```powershell
-winget install Neovim.Neovim
-```
-
-#### OR with Chocolatey
-
-```powershell
-choco install neovim
-```
-
-#### Install NitroVim
-
-Back up any existing Neovim configuration first; this command extracts into `$env:LOCALAPPDATA\nvim`.
-
-```powershell
-curl.exe -fsSL https://github.com/NitroVim/NitroVim/archive/refs/heads/main.zip -o "$env:TEMP\NitroVim.zip"
-New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\nvim" | Out-Null
-tar.exe -xf "$env:TEMP\NitroVim.zip" -C "$env:LOCALAPPDATA\nvim" --strip-components=1
-```
-
-### Linux/macOS
+### Linux / macOS
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.sh | bash
 ```
 
-This downloads the latest NitroVim archive, checks core dependencies and Neovim 0.12+, and installs into `~/.config/nvim`. It stops if that directory already exists rather than overwriting your configuration.
+The installer clones NitroVim into `~/.config/nvim` and automatically installs missing dependencies using your system package manager: Neovim 0.12+, Git, ripgrep, fd, Node.js/npm, a C compiler, tree-sitter CLI, Lazygit, and the JetBrainsMono Nerd Font. Optional tools that cannot be installed are reported as warnings. It may ask for your password when installing system packages, and it stops if `~/.config/nvim` already exists rather than overwriting your configuration.
+
+Formatting is **manual**: press `<leader>f` to format the current buffer with LSP. NitroVim does not format on save or when leaving insert mode.
 
 To inspect the script before running it:
 
@@ -228,6 +166,22 @@ To inspect the script before running it:
 curl -fsSL https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.sh -o install.sh
 less install.sh
 bash install.sh
+```
+
+### Windows
+
+```powershell
+irm https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.ps1 | iex
+```
+
+The installer clones NitroVim into `%LOCALAPPDATA%\nvim` and uses winget (or Chocolatey/Scoop if available) to install missing dependencies: Neovim 0.12+, Git, ripgrep, fd, Node.js/npm, a C compiler, tree-sitter CLI, Lazygit, and the JetBrainsMono Nerd Font. Optional tools that cannot be installed are reported as warnings. It stops if `%LOCALAPPDATA%\nvim` already exists rather than overwriting your configuration.
+
+To inspect the script before running it:
+
+```powershell
+irm https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.ps1 -OutFile install.ps1
+notepad install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 ## Plugins
