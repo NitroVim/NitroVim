@@ -93,6 +93,8 @@ NitroVim uses Mason for easy management.
 2.  **Enable**: Add the server name to the `vim.lsp.enable({...})` list in `lua/nitro/lsp/lsp.lua`.
 3.  **Formatting**: Formatting is manual only. Press `<leader>f` to run `vim.lsp.buf.format` on the current buffer; there is no format-on-save or format-on-leave autocmd.
 
+Pyright automatically uses the active `VIRTUAL_ENV`, or a project `.venv`, `venv`, or `env` directory when one is present. You can also set the interpreter for the current Python buffer with `:LspPyrightSetPythonPath /path/to/python`.
+
 ## 7. Snippets & Templates
 
 NitroVim uses `Luasnip`. You can find the main snippet logic in `lua/nitro/snippets/snippets.lua`. Custom snippets can be added to the `lua/nitro/snippets/custom/` directory.
