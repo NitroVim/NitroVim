@@ -156,7 +156,7 @@ The installers below install missing dependencies automatically when possible. Y
 curl -fsSL https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.sh | bash
 ```
 
-The installer clones NitroVim into `~/.config/nvim` and automatically installs missing dependencies using your system package manager: Neovim 0.12+, Git, ripgrep, fd, Node.js/npm, a C compiler, tree-sitter CLI, Lazygit, and the JetBrainsMono Nerd Font. Optional tools that cannot be installed are reported as warnings. It may ask for your password when installing system packages, and it stops if `~/.config/nvim` already exists rather than overwriting your configuration.
+The installer clones NitroVim into `~/.config/nvim` and automatically installs missing dependencies using your system package manager: Neovim 0.12+, Git, ripgrep, fd, Node.js/npm, a C compiler, tree-sitter CLI, Lazygit, and a Nerd Font (JetBrainsMono Nerd Font when none is installed). Optional tools that cannot be installed are reported as warnings. It may ask for your password when installing system packages, and it stops if `~/.config/nvim` already exists rather than overwriting your configuration.
 
 Formatting is **manual**: press `<leader>f` to format the current buffer with LSP. NitroVim does not format on save or when leaving insert mode.
 
@@ -174,7 +174,7 @@ bash install.sh
 irm https://raw.githubusercontent.com/NitroVim/NitroVim/main/install.ps1 | iex
 ```
 
-The installer clones NitroVim into `%LOCALAPPDATA%\nvim` and uses winget (or Chocolatey/Scoop if available) to install missing dependencies: Neovim 0.12+, Git, ripgrep, fd, Node.js/npm, a C compiler, tree-sitter CLI, Lazygit, and the JetBrainsMono Nerd Font. Optional tools that cannot be installed are reported as warnings. It stops if `%LOCALAPPDATA%\nvim` already exists rather than overwriting your configuration.
+The installer clones NitroVim into `%LOCALAPPDATA%\nvim` and uses winget (or Chocolatey/Scoop if available) to install missing dependencies: Neovim 0.12+, Git, ripgrep, fd, Node.js/npm, a C compiler, tree-sitter CLI, Lazygit, and a Nerd Font (JetBrainsMono Nerd Font when none is installed). Optional tools that cannot be installed are reported as warnings. It stops if `%LOCALAPPDATA%\nvim` already exists rather than overwriting your configuration.
 
 To inspect the script before running it:
 
