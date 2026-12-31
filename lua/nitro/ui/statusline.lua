@@ -74,3 +74,7 @@ require("lualine").setup({
 	inactive_winbar = {},
 	extensions = { "fugitive", "quickfix" },
 })
+
+if vim.bo.filetype == "dashboard" then
+	vim.opt.laststatus = 0
+end
