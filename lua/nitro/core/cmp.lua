@@ -1,17 +1,9 @@
-local function has_plugin(name)
-	local ok, _ = pcall(require, name)
-	return ok
+local function get_luasnip()
+	return package.loaded["luasnip"]
 end
 
 local function setup_completion()
 	local cmp = require("cmp")
-	local luasnip = has_plugin("luasnip") and require("luasnip") or nil
-
-	if has_plugin("luasnip.loaders.from_vscode") then
-		require("luasnip.loaders.from_vscode").lazy_load({
-			paths = { vim.fn.stdpath("data") .. "/lazy/friendly-snippets" },
-		})
-	end
 
 	local kind_icons = {
 		Text = "󰉿",
@@ -43,6 +35,7 @@ local function setup_completion()
 	cmp.setup({
 		snippet = {
 			expand = function(args)
+				local luasnip = get_luasnip()
 				if luasnip then
 					luasnip.lsp_expand(args.body)
 				end
@@ -69,6 +62,7 @@ local function setup_completion()
 			["<C-e>"] = cmp.mapping.abort(),
 			["<CR>"] = cmp.mapping.confirm({ select = true }),
 			["<Tab>"] = cmp.mapping(function(fallback)
+				local luasnip = get_luasnip()
 				if cmp.visible() then
 					cmp.select_next_item()
 				elseif luasnip and luasnip.expand_or_jumpable() then
@@ -78,6 +72,7 @@ local function setup_completion()
 				end
 			end, { "i", "s" }),
 			["<S-Tab>"] = cmp.mapping(function(fallback)
+				local luasnip = get_luasnip()
 				if cmp.visible() then
 					cmp.select_prev_item()
 				elseif luasnip and luasnip.jumpable(-1) then
@@ -90,15 +85,7 @@ local function setup_completion()
 
 		formatting = {
 			fields = { "kind", "abbr", "menu" },
-			format = function(entry, vim_item)
-				local source_info = {
-					nvim_lsp = "LSP",
-					luasnip = "Snippet",
-					buffer = "Buffer",
-					path = "Path",
-					cmdline = "Cmd",
-				}
-
+			format = function(_, vim_item)
 				vim_item.kind = string.format("%s ", kind_icons[vim_item.kind] or "󰈚")
 				return vim_item
 			end,
